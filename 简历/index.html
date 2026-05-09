@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑成鑫 - 个人主页 | 网站运营 & SEO</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif SC (宋体) 增加高级感和纸质感，以及 Inter 作为基础字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Phosphor Icons 用于图标 -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 自定义纸质感主题色
+                        'paper-bg': '#f8f5f0', // 温暖的浅米色底色
+                        'paper-card': '#ffffff', // 卡片底色，略白一点增加层次
+                        'ink-dark': '#2c2c2c', // 深灰偏黑文字，不那么刺眼
+                        'ink-light': '#666666', // 辅助文字颜色
+                        'accent': '#a89379', // 暖棕色点缀
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'], // 默认无衬线
+                        'serif': ['"Noto Serif SC"', 'serif'], // 标题和关键文字使用衬线体增加高级感
+                    },
+                    boxShadow: {
+                        'paper': '0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 0 3px rgba(0,0,0,0.02)', // 柔和的卡片阴影
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.paper-bg');
+            color: theme('colors.ink-dark');
+            font-family: theme('fontFamily.sans');
+            /* 添加极其轻微的杂色背景模拟纸张纹理 (可选) */
+            /* background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"); */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .section-title {
+            font-family: theme('fontFamily.serif');
+            color: theme('colors.ink-dark');
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        /* 标题下方的装饰线 */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: theme('colors.accent');
+            border-radius: 2px;
+        }
+
+        .paper-card {
+            background-color: theme('colors.paper-card');
+            border-radius: 16px;
+            box-shadow: theme('boxShadow.paper');
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .paper-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 渐入动画 */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+    </style>
+</head>
+<body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto space-y-12">
+
+        <header class="paper-card fade-in-up relative overflow-hidden">
+            <!-- 装饰背景图案 (可选，淡淡的圆圈) -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent opacity-5"></div>
+            
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 relative z-10">
+                
+                <!-- 头像区域 -->
+                <div class="flex-shrink-0 relative">
+                    <!-- 使用占位图，实际应用中替换为真实头像链接 -->
+                    <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-paper-bg shadow-md">
+                        <!-- 考虑到无法访问您的本地图片，这里使用了一个占位图。请在实际部署时替换 -->
+                        <!-- <img src="微信图片_20260507100706_134_53 (1).jpg" class="my-image">" class="w-full h-full object-cover"> -->
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center text-ink-light text-sm">
+                            <i class="ph ph-user text-4xl"></i>
+                        </div>
+                    </div>
+                    <!-- 装饰小点 -->
+                    <div class="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                </div>
+
+                <!-- 个人信息主体 -->
+                <div class="flex-grow text-center md:text-left space-y-4 pt-2">
+                    <div class="space-y-1">
+                        <p class="text-accent font-medium tracking-widest text-sm uppercase">Hello, I'm YU</p>
+                        <h1 class="text-4xl md:text-5xl font-bold font-serif text-ink-dark flex items-end justify-center md:justify-start gap-3">
+                            郑成鑫
+                            <span class="text-2xl font-normal text-accent font-sans italic opacity-80 pb-1">zheng cheng xin</span>
+                        </h1>
+                    </div>
+                    
+                    <h2 class="text-xl md:text-2xl font-medium text-ink-dark tracking-wide">
+                        网站运营 <span class="text-ink-light mx-2">|</span> SEO优化 <span class="text-ink-light mx-2">|</span> SaaS建站
+                    </h2>
+
+                    <p class="text-ink-light leading-relaxed max-w-2xl text-justify md:text-left mt-4">
+                        4年工作经验，专注网站运营、Google SEO与SaaS建站。性格沉稳，擅长深耕型工作，能耐得住繁琐的基础优化。注重数据和结果导向，致力于通过精细化运营和技术手段，长期稳定地提升网站排名与流量转化。
+                    </p>
+
+                    <!-- 核心信息 Tag -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-6 mt-8 pt-6 border-t border-gray-100">
+                        <div class="flex items-center gap-2 text-ink-dark">
+                            <i class="ph ph-briefcase text-xl text-accent"></i>
+                            <div>
+                                <p class="text-xs text-ink-light">工作经验</p>
+                                <p class="font-medium">4年</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-ink-dark">
+                            <i class="ph ph-map-pin text-xl text-accent"></i>
+                            <div>
+                                <p class="text-xs text-ink-light">求职地点</p>
+                                <p class="font-medium">杭州</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-ink-dark">
+                            <i class="ph ph-paper-plane-tilt text-xl text-accent"></i>
+                            <div>
+                                <p class="text-xs text-ink-light">求职方向</p>
+                                <p class="font-medium">网站运营 / SEO</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-ink-dark">
+                            <i class="ph ph-envelope-simple text-xl text-accent"></i>
+                            <div>
+                                <p class="text-xs text-ink-light">联系方式</p>
+                                <p class="font-medium">18858260809</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- 关于我 -->
+            <section class="fade-in-up delay-100 flex flex-col justify-center">
+                <h3 class="section-title text-2xl">
+                    关于我 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ About Me</span>
+                </h3>
+                <div class="space-y-4 text-ink-light leading-relaxed">
+                    <p>拥有4年工作经验的网站与产品运营，性格沉稳内向，更擅长沉下心做深耕型工作。</p>
+                    <p>在谷歌网站优化与SaaS建站方面，能够耐得住繁琐，认真完成关键词研究、内容布局、外链建设等基础工作，肯吃苦、执行力强。</p>
+                    <p>同时我注重数据和结果导向，善于通过 Google Analytics、Search Console 等工具分析问题，持续迭代优化策略，适合长期稳定地为企业提升排名和流量。</p>
+                </div>
+            </section>
+
+            <!-- 个人优势 -->
+            <section class="paper-card fade-in-up delay-100 bg-[#fbf9f6]">
+                <h3 class="section-title text-xl mb-6">
+                    个人优势 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ Advantages</span>
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3 text-ink-dark">
+                        <i class="ph-fill ph-check-circle text-accent mt-1 text-lg flex-shrink-0"></i>
+                        <span><strong>SaaS建站：</strong>熟练SaaS模式网站搭建、定制部署及企业级官网建设。</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-ink-dark">
+                        <i class="ph-fill ph-check-circle text-accent mt-1 text-lg flex-shrink-0"></i>
+                        <span><strong>SEO优化：</strong>精通网站TDK设置、内外链结构优化及AI/原创内容布局。</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-ink-dark">
+                        <i class="ph-fill ph-check-circle text-accent mt-1 text-lg flex-shrink-0"></i>
+                        <span><strong>数据分析：</strong>熟练使用GA等工具分析网站表现并指导优化策略。</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-ink-dark">
+                        <i class="ph-fill ph-check-circle text-accent mt-1 text-lg flex-shrink-0"></i>
+                        <span><strong>运维部署：</strong>熟悉域名解析、备案流程、云服务器部署及HTTPS配置。</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-ink-dark">
+                        <i class="ph-fill ph-check-circle text-accent mt-1 text-lg flex-shrink-0"></i>
+                        <span><strong>执行力强：</strong>吃苦耐劳，面对繁琐工作不浮躁，做事稳重靠谱。</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="paper-card fade-in-up delay-200">
+            <h3 class="section-title text-2xl">
+                工作经历 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ Experience</span>
+            </h3>
+            
+            <div class="mt-4 space-y-8">
+                <!-- 经历 1 -->
+                <div class="flex flex-col md:flex-row gap-6 pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                    <div class="md:w-1/3 space-y-2 border-l-4 border-accent pl-4">
+                        <h4 class="text-xl font-bold font-serif text-ink-dark">杭州昕肠科技有限公司</h4>
+                        <div class="flex items-center gap-3 text-sm text-ink-dark">
+                            <span class="font-medium">产品运营</span>
+                        </div>
+                        <p class="text-sm text-ink-light">2023.03 - 至今 <span class="mx-2">·</span> 杭州</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <ul class="space-y-2 text-ink-dark list-disc list-inside marker:text-accent text-sm leading-relaxed">
+                            <li><strong>网站维护：</strong>协助客户完成资料收集整理、优化资料结构；负责图片处理、文案撰写及后台系统维护。</li>
+                            <li><strong>SEO与推广：</strong>负责网站TDK设置、AI及原创内容撰写，优化内外链；参与Facebook及TikTok平台日常运营。</li>
+                            <li><strong>SaaS建站：</strong>独立完成SaaS网站需求对接、选型搭建、上线调试至运维全流程；负责域名备案、服务器配置。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 经历 2 -->
+                <div class="flex flex-col md:flex-row gap-6 pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                    <div class="md:w-1/3 space-y-2 border-l-4 border-gray-300 pl-4">
+                        <h4 class="text-xl font-bold font-serif text-ink-dark">杭州方贤财务有限公司</h4>
+                        <div class="flex items-center gap-3 text-sm text-ink-dark">
+                            <span class="font-medium">税务</span>
+                        </div>
+                        <p class="text-sm text-ink-light">2022.09 - 2023.02</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <ul class="space-y-2 text-ink-dark list-disc list-inside marker:text-gray-400 text-sm leading-relaxed">
+                            <li>利用PPT或思维导图，将专业财务数据和税务政策转化为易懂内容向客户普及。</li>
+                            <li>通过电话、微信等渠道联系意向企业，推广园区政策及多种税务筹划模式并核算收益。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 经历 3 -->
+                <div class="flex flex-col md:flex-row gap-6 pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                    <div class="md:w-1/3 space-y-2 border-l-4 border-gray-300 pl-4">
+                        <h4 class="text-xl font-bold font-serif text-ink-dark">谷物轻食</h4>
+                        <div class="flex items-center gap-3 text-sm text-ink-dark">
+                            <span class="font-medium">美团运营</span>
+                        </div>
+                        <p class="text-sm text-ink-light">2020.05 - 2022.05</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <ul class="space-y-2 text-ink-dark list-disc list-inside marker:text-gray-400 text-sm leading-relaxed">
+                            <li>主导店铺开业筹备，涵盖选址评估、空间设计及菜品研发落地。</li>
+                            <li>负责门店日常运营，统筹采购计划、美团平台商品维护及客户关系管理。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- 教育与技能 -->
+            <section class="fade-in-up delay-300 lg:col-span-1 space-y-8">
+                <!-- 教育经历 -->
+                <div>
+                    <h3 class="section-title text-2xl">
+                        教育经历 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ Education</span>
+                    </h3>
+                    <div class="mt-4 border-l-2 border-accent pl-4 space-y-1">
+                        <h4 class="font-bold text-ink-dark">浙江科技大学</h4>
+                        <p class="text-sm font-medium text-ink-light">电子商务 · 大专</p>
+                        <p class="text-xs text-gray-400">2021 - 2024</p>
+                    </div>
+                </div>
+
+                <!-- 核心技能 -->
+                <div>
+                    <h3 class="section-title text-2xl">
+                        核心技能 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ Skills</span>
+                    </h3>
+                    <ul class="space-y-3 text-ink-dark mt-4 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></div>
+                            <span>标准化SaaS平台搭建与配置</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></div>
+                            <span>域名解析、云端部署与HTTPS</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></div>
+                            <span>客户需求拆解与网页原型梳理</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></div>
+                            <span>白帽SEO与长期内容流量增长</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 实战展示 (卡片) -->
+            <section class="fade-in-up delay-300 lg:col-span-2">
+                <h3 class="section-title text-2xl">
+                    实战展示 <span class="text-sm font-sans text-ink-light ml-2 uppercase tracking-wider">/ Practical Cases</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+                    <!-- 案例 1 -->
+                    <div class="paper-card p-0 overflow-hidden group">
+                        <!-- 占位图表示网站截图 -->
+                        <div class="h-48 bg-gray-200 relative overflow-hidden border-b border-gray-100">
+                             <img src="https://placehold.co/600x400/2c2c2c/ffffff?text=Vacuum+Assist+Pump+Website" alt="Case 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <h4 class="font-bold text-lg text-ink-dark">vacuumassistpump.com</h4>
+                            <p class="text-sm text-ink-light line-clamp-3">专注于真空助力泵产品的独立站，负责网站搭建、SEO优化与内容运营，提升关键词排名与询盘转化。</p>
+                            <a href="#" class="inline-flex items-center gap-1 text-accent hover:text-ink-dark transition-colors text-sm font-medium pt-2">
+                                访问网站 <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 案例 2 -->
+                    <div class="paper-card p-0 overflow-hidden group">
+                        <div class="h-48 bg-gray-200 relative overflow-hidden border-b border-gray-100">
+                             <img src="https://placehold.co/600x400/a89379/ffffff?text=Deyu+Floor+Website" alt="Case 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <h4 class="font-bold text-lg text-ink-dark">deyufloor.com</h4>
+                            <p class="text-sm text-ink-light line-clamp-3">地板产品独立站，从0到1搭建并进行SEO优化，优化网站结构与内容，提升自然流量与转化效果。</p>
+                            <a href="#" class="inline-flex items-center gap-1 text-accent hover:text-ink-dark transition-colors text-sm font-medium pt-2">
+                                访问网站 <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="fade-in-up delay-400 border-t border-accent/20 pt-8 pb-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-6">
+                <span class="text-lg font-serif font-bold text-ink-dark">联系我 <span class="text-sm font-sans text-ink-light ml-2 uppercase font-normal">/ Contact</span></span>
+                
+                <a href="tel:18858260809" class="flex items-center gap-2 text-ink-light hover:text-accent transition-colors">
+                    <i class="ph ph-phone text-xl"></i>
+                    <span>18858260809</span>
+                </a>
+                
+                <div class="flex items-center gap-2 text-ink-light">
+                    <i class="ph ph-map-pin text-xl"></i>
+                    <span>杭州</span>
+                </div>
+            </div>
+
+            <div class="text-ink-light italic text-sm text-center md:text-right">
+                期待有机会与优秀的团队一起成长，创造价值。
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
